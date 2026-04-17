@@ -2,7 +2,7 @@ import '../models/product_model.dart';
 
 class ProductRepository {
   // Mock product data
-  static const List<ProductModel> _allProducts = [
+    static const List<ProductModel> allProducts = [
     ProductModel(
       id: '1',
       name: 'Nike Air Max',
@@ -56,9 +56,9 @@ class ProductRepository {
   Future<List<ProductModel>> fetchProducts(String category) async {
     await Future.delayed(const Duration(seconds: 1)); // simulate API
 
-    if (category == 'All') return _allProducts;
+    if (category == 'All') return allProducts;
 
-    return _allProducts
+    return allProducts
         .where((p) => p.category == category)
         .toList();
   }
